@@ -337,6 +337,78 @@ export const websites: Website[] = [
   }
 ];
 
+export type ClientSystem = {
+  slug: string;
+  name: string;
+  /** What kind of system it is, shown above the name. */
+  kind: string;
+  summary: string;
+  /** Short silent walkthrough in /public, with its first frame as the poster. */
+  video: string;
+  poster: string;
+  videoNote: string;
+  /** The parts of the work that were delivered. */
+  services: { title: string; detail: string }[];
+  stack: string[];
+};
+
+/** Clients whose work is a whole system rather than a public website. */
+export const clientSystems: ClientSystem[] = [
+  {
+    slug: "indoventura",
+    name: "Indoventura Foodteck",
+    kind: "Outlet operations system",
+    summary:
+      "One system for the daily running of a multi brand food business: opening and closing checklists, stock and availability, cash, complaints, maintenance and KPI scores, from the outlet tablet to head office.",
+    video: "/clients/indoventura-ops.mp4",
+    poster: "/clients/indoventura-ops-poster.jpg",
+    videoNote: "10 second walkthrough, demo data",
+    services: [
+      {
+        title: "Backend and API",
+        detail:
+          "Express and Prisma on PostgreSQL, with permissions by role and outlet, a full audit trail, and a worker for scheduled jobs."
+      },
+      {
+        title: "Web admin",
+        detail:
+          "A Next.js console where Admin and head office set up outlets, menus, forms, schedules and reports."
+      },
+      {
+        title: "Mobile app",
+        detail:
+          "A React Native app for every role's daily work, in English, Hindi and Hinglish. The shared outlet tablet keeps working offline and syncs when the connection returns."
+      },
+      {
+        title: "Alerts",
+        detail:
+          "In app, push and e-mail notifications, plus WhatsApp and SMS for critical alerts and escalations."
+      },
+      {
+        title: "KPIs and reports",
+        detail:
+          "An Outlet Health Score for every outlet, scheduled report e-mails, and Excel or PDF exports."
+      },
+      {
+        title: "Deployment",
+        detail:
+          "An Ubuntu server with nginx and PM2, zero downtime reloads, backups and a restore drill."
+      }
+    ],
+    stack: [
+      "Express",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Next.js",
+      "React Native",
+      "Expo",
+      "nginx",
+      "PM2"
+    ]
+  }
+];
+
 export const reputation = {
   rating: "5.0",
   /** Where "Rated on Google" links to. Swap in the Google Maps review link when available. */

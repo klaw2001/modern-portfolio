@@ -15,6 +15,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   blueprints,
+  clientSystems,
   experience,
   projects,
   reputation,
@@ -23,6 +24,7 @@ import {
   workflow,
   type AppNodeId,
   type BlueprintView,
+  type ClientSystem,
   type Tool,
   type Website,
   type WebNodeId
@@ -200,6 +202,7 @@ function Nav() {
       <nav aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#websites">Websites</a>
+        <a href="#systems">Systems</a>
         <a href="#work">Work</a>
         <a href="#stack">Stack</a>
         <Link href="/blog">Blog</Link>
@@ -303,6 +306,79 @@ function ClientProof() {
         <small>Sites built and live</small>
       </div>
     </div>
+  );
+}
+
+function ClientSystemCard({ system }: { system: ClientSystem }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false
+  );
+  const [first, ...rest] = system.name.split(" ");
+
+  useEffect(() => {
+    const video = videoRef.current;
+
+    if (!video || reducedMotion) return;
+
+    // React does not always render `muted` into the markup, and browsers only
+    // autoplay a video that is muted.
+    video.muted = true;
+    video.play().catch(() => undefined);
+  }, [reducedMotion]);
+
+  return (
+    <article className="client-system" data-reveal>
+      <figure className="client-system-media">
+        <video
+          ref={videoRef}
+          src={system.video}
+          poster={system.poster}
+          muted
+          playsInline
+          loop={!reducedMotion}
+          autoPlay={!reducedMotion}
+          controls={reducedMotion}
+          preload="metadata"
+          aria-label={`${system.name} app walkthrough`}
+        />
+        <figcaption>{system.videoNote}</figcaption>
+      </figure>
+
+      <div className="client-system-body">
+        <span className="eyebrow">{system.kind}</span>
+
+        <h3>
+          {first}
+          {rest.length > 0 && (
+            <>
+              {" "}
+              <em>{rest.join(" ")}</em>
+            </>
+          )}
+        </h3>
+
+        <p>{system.summary}</p>
+
+        <ol className="client-services">
+          {system.services.map((service, index) => (
+            <li key={service.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <strong>{service.title}</strong>
+              <p>{service.detail}</p>
+            </li>
+          ))}
+        </ol>
+
+        <ul className="client-stack" aria-label="Technology">
+          {system.stack.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </article>
   );
 }
 
@@ -1544,12 +1620,32 @@ export default function Site() {
           <WebsitesShowcase />
         </section>
 
+        <section className="systems-section section-shell" id="systems">
+          <SectionLabel index="06">Client systems</SectionLabel>
+
+          <div className="section-heading">
+            <h2 data-reveal>
+              Beyond websites,
+              <br />
+              <em>whole systems.</em>
+            </h2>
+            <p data-reveal>
+              When a website is not enough, I build the backend, the admin and
+              the mobile app together, and run them in production.
+            </p>
+          </div>
+
+          {clientSystems.map((system) => (
+            <ClientSystemCard key={system.slug} system={system} />
+          ))}
+        </section>
+
         {/* Selected work is on hold while the case studies are rebuilt.
             Restore this section and remove the maintenance version below
             when they are ready.
 
         <section className="work-section section-shell" id="work">
-          <SectionLabel index="06">Selected work</SectionLabel>
+          <SectionLabel index="07">Selected work</SectionLabel>
 
           <div className="section-heading">
             <h2 data-reveal>
@@ -1585,7 +1681,7 @@ export default function Site() {
         */}
 
         <section className="work-section section-shell" id="work">
-          <SectionLabel index="06">Selected work</SectionLabel>
+          <SectionLabel index="07">Selected work</SectionLabel>
 
           <div className="section-heading">
             <h2 data-reveal>
@@ -1638,7 +1734,7 @@ export default function Site() {
         </section>
 
         <section className="skills-section section-shell" id="stack">
-          <SectionLabel index="07">Capability map</SectionLabel>
+          <SectionLabel index="08">Capability map</SectionLabel>
 
           <div className="skills-layout">
             <div className="skills-intro">
@@ -1702,7 +1798,7 @@ export default function Site() {
           <SystemCanvas />
 
           <div className="contact-inner section-shell">
-            <SectionLabel index="08">Start something</SectionLabel>
+            <SectionLabel index="09">Start something</SectionLabel>
 
             <h2 data-reveal>
               LET&apos;S BUILD
